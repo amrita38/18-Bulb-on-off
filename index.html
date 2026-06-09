@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb ON/OFF</title>
+    <style>
+        #bulb {
+            height: 300px;
+            width: 300px;
+            border-radius: 50%;
+            border: 4px solid #000;
+            background-color: #ccc; 
+            transition: background-color 0.2s ease;
+        }
+        button {
+            padding: 10px 30px;
+            margin-top: 30px;     
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="bulb"></div>
+    <br>
+    <button id="toggleBtn">Turn ON</button>
+
+    <script>
+        const bulb = document.getElementById('bulb');
+        const btn = document.getElementById('toggleBtn');
+        let isOn = false;
+
+        btn.addEventListener('click', () => {
+            if (isOn) {
+                bulb.style.backgroundColor = '#ccc';   
+                btn.textContent = 'Turn ON';
+            } else {
+                bulb.style.backgroundColor = 'rgb(227, 255, 127)'; 
+                btn.textContent = 'Turn OFF';
+            }
+            isOn = !isOn;
+        });
+    </script>
+</body>
+</html>
